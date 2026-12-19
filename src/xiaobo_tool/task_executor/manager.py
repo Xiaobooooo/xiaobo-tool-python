@@ -1,10 +1,10 @@
 import asyncio
 import inspect
-from abc import abstractmethod, ABC
+from abc import ABC, abstractmethod
 from asyncio import Task
 from concurrent import futures
-from concurrent.futures import ThreadPoolExecutor, Future, CancelledError
-from typing import Callable, Any, Optional, Awaitable, overload
+from concurrent.futures import CancelledError, Future, ThreadPoolExecutor
+from typing import Any, Awaitable, Callable, Optional, overload
 
 from loguru import logger
 

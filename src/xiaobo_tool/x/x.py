@@ -1,13 +1,18 @@
 import json
-from typing import Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Optional
 
 from loguru import logger
 
-from xiaobo_tool.utils import get_session, get_async_session, raise_response_error, json_get
+from xiaobo_tool.utils import (
+    get_async_session,
+    get_session,
+    json_get,
+    raise_response_error,
+)
 
 if TYPE_CHECKING:
-    from loguru import Logger
     from curl_cffi import Response
+    from loguru import Logger
 
 # Twitter 网页端公开的 Bearer Token
 BEARER_TOKEN = "AAAAAAAAAAAAAAAAAAAAANRILgAAAAAAnNwIzUejRCOuH5E6I8xnZz4puTs%3D1Zv7ttfk8LF81IUq16cHjhLTvJu4FA33AGWWjCpTnA"

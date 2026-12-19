@@ -1,4 +1,4 @@
-# Xiaobo Tool [![X (formerly Twitter) Follow](https://img.shields.io/twitter/follow/0xiaobo888)](https://x.com/0xiaobo888)
+# Xiaobo Tool [![X (formerly Twitter) Follow](https://img.shields.io/twitter/follow/0xniucha)](https://x.com/0xniucha)
 
 ![Python Version from PEP 621 TOML](https://img.shields.io/python/required-version-toml?logo=python&tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2FXiaobooooo%2Fxiaobo-tool-python%2Frefs%2Fheads%2Fmain%2Fpyproject.toml)
 ![Project Version from TOML](https://img.shields.io/badge/dynamic/toml?logo=semanticweb&color=orange&label=version&query=project.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FXiaobooooo%2Fxiaobo-tool-python%2Frefs%2Fheads%2Fmain%2Fpyproject.toml)
@@ -120,15 +120,16 @@ redirect_uri = client.authorize_oauth2("https://x.com/i/oauth2/authorize?client_
 
 ### temp_email - 临时邮箱
 
-创建临时邮箱并接收邮件，支持同步和异步两种模式。
+对接 Briefbox 临时邮箱 API，支持查询域名、创建/续期临时邮箱和获取最新邮件，实例内部自动维护当前 `email` 和 `expires_at`，提供同步和异步两种模式。
 
 ```python
 from xiaobo_tool.temp_email import TempEmail
 
 with TempEmail() as mail:
     domains = mail.query_domains()
-    mailbox = mail.create_mailbox()
-    result = mail.get_new_mail(mailbox)
+    email = mail.create_mailbox()
+    print(mail.email, mail.expires_at)
+    result = mail.get_latest_message()
 ```
 
 异步模式：
@@ -137,8 +138,9 @@ with TempEmail() as mail:
 from xiaobo_tool.temp_email import AsyncTempEmail
 
 async with AsyncTempEmail() as mail:
-    mailbox = await mail.create_mailbox(domain="example.com", mail_type=1)
-    result = await mail.get_new_mail(mailbox, title="验证码")
+    email = await mail.create_mailbox(email="test", domain="ramlder.site")
+    print(mail.email, mail.expires_at)
+    result = await mail.get_latest_message()
 ```
 
 ### utils - 工具函数

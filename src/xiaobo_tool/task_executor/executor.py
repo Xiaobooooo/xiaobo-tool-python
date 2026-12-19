@@ -9,16 +9,20 @@ from abc import ABC, abstractmethod
 from asyncio import Task
 from concurrent import futures
 from concurrent.futures import Future
-from typing import Optional, Callable, Any, List, Union, Type, Awaitable
+from typing import Any, Awaitable, Callable, List, Optional, Type, Union
 
 from loguru import logger
-from tenacity import retry_if_not_exception_type, stop_after_attempt, wait_fixed, retry
+from tenacity import retry, retry_if_not_exception_type, stop_after_attempt, wait_fixed
 
 from xiaobo_tool import utils
-from xiaobo_tool.task_executor.models import Target
-from xiaobo_tool.task_executor.exceptions import TaskFailed
-from xiaobo_tool.task_executor.manager import BaseTaskManager, TaskManager, AsyncTaskManager
 from xiaobo_tool.proxy_pool import ProxyPool
+from xiaobo_tool.task_executor.exceptions import TaskFailed
+from xiaobo_tool.task_executor.manager import (
+    AsyncTaskManager,
+    BaseTaskManager,
+    TaskManager,
+)
+from xiaobo_tool.task_executor.models import Target
 from xiaobo_tool.task_executor.settings import Settings
 
 

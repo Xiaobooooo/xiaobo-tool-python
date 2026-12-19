@@ -5,13 +5,13 @@ import json
 import re
 import secrets
 import string
+import sys
 import threading
 from enum import IntFlag
-from typing import List, Optional, NoReturn
 from pathlib import Path
-import sys
+from typing import List, NoReturn, Optional
 
-from curl_cffi import BrowserTypeLiteral, Session, AsyncSession, Response
+from curl_cffi import AsyncSession, BrowserTypeLiteral, Response, Session
 from curl_cffi.requests.exceptions import HTTPError
 from curl_cffi.requests.impersonate import DEFAULT_CHROME
 

@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Any, Optional, TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, Optional
 
 if TYPE_CHECKING:
     from loguru import Logger
@@ -14,6 +14,5 @@ class Target:
     logger: 'Logger' = None
     proxy: Optional[str] = None
 
-    def refresh_proxy(self):
+    def refresh_proxy(self, replacement: Optional[str] = None, use_proxy_ipv6: Optional[bool] = None):
         return self.proxy
-

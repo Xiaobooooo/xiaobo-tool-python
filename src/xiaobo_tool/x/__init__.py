@@ -1,3 +1,3 @@
-from .x import XClient, AsyncXClient, BEARER_TOKEN
+from .x import BEARER_TOKEN, AsyncXClient, XClient
 
-__all__ = ['XClient', 'AsyncXClient', 'BEARER_TOKEN']
+__all__ = ['BEARER_TOKEN', 'AsyncXClient', 'XClient']

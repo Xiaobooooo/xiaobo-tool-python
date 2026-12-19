@@ -1,11 +1,11 @@
-from typing import Optional
 import queue
 import re
 import threading
 import time
+from typing import Optional
 
-from loguru import logger
 from curl_cffi import requests
+from loguru import logger
 
 from xiaobo_tool.utils import generate_random_string
 

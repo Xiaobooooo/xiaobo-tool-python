@@ -1,4 +1,4 @@
-from typing import Optional, Any, Union, get_origin, get_args
+from typing import Any, Optional, Union, get_args, get_origin
 
 from pydantic import Field, field_validator, model_validator
 from pydantic_core.core_schema import FieldValidationInfo
